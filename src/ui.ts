@@ -822,10 +822,10 @@ export class ConnectionModal extends Modal {
         container.createDiv({ cls: 'od-section-title', text: 'Step 2: Join a Network (Other devices)' });
         const ipInput = container.createEl('input', { type: 'text', placeholder: 'Host IP Address' });
         ipInput.value = this.plugin.settings.directIpHostAddress || '';
-        if (Platform.isMobile) { ipInput.style.width = '100%'; ipInput.style.marginBottom = '10px'; }
-        
+        if (Platform.isMobile) ipInput.addClass('od-join-field');
+
         const pinInput = container.createEl('input', { type: 'text', placeholder: 'Security Token' });
-        if (Platform.isMobile) { pinInput.style.width = '100%'; pinInput.style.marginBottom = '10px'; }
+        if (Platform.isMobile) pinInput.addClass('od-join-field');
 
         // A one-line input drops the line break from the host's "Copy IP and token" text,
         // so split it here and fill both boxes.
@@ -1135,7 +1135,8 @@ export class ConflictCenter {
     
     registerRibbon() {
         this.ribbonEl = this.plugin.addRibbonIcon('swords', 'Resolve Sync Conflicts', () => this.showConflictList());
-        this.ribbonEl.style.display = 'none';
+        this.ribbonEl.addClass('od-conflict-ribbon');
+        this.ribbonEl.addClass('od-is-hidden');
     }
 
     /** Rebuild from leftover ` (conflict on DATE)` copies so the ribbon survives a restart. */
@@ -1174,18 +1175,17 @@ export class ConflictCenter {
     updateRibbon() {
         if (!this.ribbonEl) return;
         if (this.conflicts.size > 0) {
-            this.ribbonEl.show();
+            this.ribbonEl.removeClass('od-is-hidden');
             this.ribbonEl.setAttribute('aria-label', `Resolve ${this.conflicts.size} sync conflicts`);
             let badge = this.ribbonEl.querySelector('.od-conflict-badge') as HTMLElement;
             if (!badge) {
                 badge = document.createElement('span');
                 badge.className = 'od-conflict-badge';
-                this.ribbonEl.style.position = 'relative';
                 this.ribbonEl.appendChild(badge);
             }
             badge.innerText = this.conflicts.size.toString();
         } else {
-            this.ribbonEl.hide();
+            this.ribbonEl.addClass('od-is-hidden');
         }
     }
     
@@ -1605,8 +1605,7 @@ export class SyncProgressModal extends Modal {
                 
                 const iconSpan = title.createSpan({ cls: 'od-transfer-icon' });
                 setIcon(iconSpan, transfer.direction === 'upload' ? 'arrow-up-circle' : 'arrow-down-circle');
-                iconSpan.style.marginRight = '6px';
-                iconSpan.style.color = transfer.direction === 'upload' ? 'var(--text-success)' : 'var(--interactive-accent)';
+                iconSpan.addClass(transfer.direction === 'upload' ? 'is-upload' : 'is-download');
                 
                 title.createSpan({ text: transfer.path, attr: { style: 'font-weight: 600;' } });
                 if (transfer.status === 'paused') title.createSpan({ text: ' (Paused)', attr: { style: 'color: var(--text-muted); font-size: 0.8em; margin-left: 6px;' } });
@@ -1645,10 +1644,8 @@ export class SyncProgressModal extends Modal {
                 const item = this.container.createDiv({ cls: 'od-transfer-item' });
                 const title = item.createDiv({ cls: 'od-transfer-title', attr: { style: 'display: flex; align-items: center; margin-bottom: 4px;' } });
                 
-                const iconSpan = title.createSpan({ cls: 'od-transfer-icon' });
+                const iconSpan = title.createSpan({ cls: 'od-transfer-icon is-error' });
                 setIcon(iconSpan, fail.type === 'file-delete' ? 'trash-2' : 'alert-circle');
-                iconSpan.style.marginRight = '6px';
-                iconSpan.style.color = 'var(--text-error)';
                 title.createSpan({ text: fail.path, attr: { style: 'font-weight: 600;' } });
 
                 const meta = item.createDiv({ cls: 'od-transfer-meta' });

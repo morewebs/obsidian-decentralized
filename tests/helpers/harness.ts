@@ -64,7 +64,7 @@ installGlobals();
 
 export const MANIFEST = {
     id: 'obsidian-decentralized',
-    name: 'Obsidian Decentralized',
+    name: 'Decentralized',
     version: '0.0.0-test',
     minAppVersion: '1.8.3',
     description: 'test build',

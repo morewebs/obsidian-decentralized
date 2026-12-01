@@ -5,6 +5,11 @@ import { ConnectionModal, ConfirmModal, renderHostAddresses } from './ui';
 import { persistablePeerInfo } from './utils/pairing';
 import { normalizePeerServerHost, normalizePeerServerPath } from './utils/net';
 
+/** Settings headings must go through Setting.setHeading. The scanner rejects raw h1–h6. */
+function settingsHeading(containerEl: HTMLElement, name: string): void {
+    new Setting(containerEl).setName(name).setHeading();
+}
+
 export class ObsidianDecentralizedSettingTab extends PluginSettingTab {
     plugin: ObsidianDecentralizedPlugin;
     private clusterStatusEl: HTMLDivElement | null = null;
@@ -26,12 +31,10 @@ export class ObsidianDecentralizedSettingTab extends PluginSettingTab {
         this.lastStatusSignature = null;
         const { containerEl } = this;
         containerEl.empty();
-        containerEl.createEl('h2', { text: 'Obsidian Decentralized' });
 
         const statusContainer = containerEl.createDiv();
-        statusContainer.createEl('h3', { text: 'Status' });
+        settingsHeading(statusContainer, 'Status');
         this.statusTextEl = statusContainer.createDiv({ cls: 'obsidian-decentralized-status-text' });
-        this.statusTextEl.style.marginBottom = '1em';
 
         new Setting(containerEl)
             .setName('This device')
@@ -77,12 +80,10 @@ export class ObsidianDecentralizedSettingTab extends PluginSettingTab {
             .setDesc('Pair another phone or computer. The code on that screen is the whole pairing code — copy it, don’t retype the short ID.')
             .addButton(btn => btn.setButtonText("Connect").setCta().onClick(() => new ConnectionModal(this.app, this.plugin).open()));
 
-        containerEl.createEl('h3', { text: 'Your devices' });
+        settingsHeading(containerEl, 'Your devices');
         this.clusterStatusEl = containerEl.createDiv();
         this.updateStatus();
 
-        // Shared Settings (Visible in both modes)
-        containerEl.createEl('h3', { text: 'Settings' });
         new Setting(containerEl)
             .setName("Don't sync these folders")
             .setDesc("Anything listed here stays on this device only. One folder per line, like Attachments/Large Files.")
@@ -111,7 +112,7 @@ export class ObsidianDecentralizedSettingTab extends PluginSettingTab {
     }
 
     displayManualSettings(containerEl: HTMLElement): void {
-        containerEl.createEl('h4', { text: 'More options' });
+        settingsHeading(containerEl, 'Sync');
 
         new Setting(containerEl)
             .setName('Notify me when files sync')
@@ -221,7 +222,7 @@ export class ObsidianDecentralizedSettingTab extends PluginSettingTab {
                     }));
         }
 
-        containerEl.createEl('h4', { text: "Only these folders" });
+        settingsHeading(containerEl, 'Only these folders');
         new Setting(containerEl)
             .setName("Only sync these folders")
             .setDesc("If you add folders here, only they sync. Leave this empty to sync everything except the folders you skipped above. One folder per line, like Journal/Daily.")
@@ -229,7 +230,7 @@ export class ObsidianDecentralizedSettingTab extends PluginSettingTab {
     }
 
     displayAdvancedSettings(containerEl: HTMLElement): void {
-        containerEl.createEl('h4', { text: 'Catching up' });
+        settingsHeading(containerEl, 'Catching up');
         
         new Setting(containerEl)
             .setName("Compare vaults when a device reconnects")
@@ -241,7 +242,7 @@ export class ObsidianDecentralizedSettingTab extends PluginSettingTab {
                     await this.plugin.saveSettings();
                 }));
 
-        containerEl.createEl('h4', { text: 'Advanced Settings' });
+        settingsHeading(containerEl, 'Advanced');
 
         new Setting(containerEl)
             .setName("Live typing (experimental)")
@@ -554,7 +555,7 @@ export class ObsidianDecentralizedSettingTab extends PluginSettingTab {
                         }));
                     }
                 } else {
-                    settingItem.nameEl.style.color = 'var(--text-muted)';
+                    settingItem.nameEl.addClass('od-peer-offline');
 
                     if (!hasKey) {
                         settingItem.addButton(btn => btn.setButtonText('Pair').setCta().onClick(openPairing));

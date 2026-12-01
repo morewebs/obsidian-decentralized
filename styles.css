@@ -41,7 +41,7 @@ body.od-hide-native-sync .status-bar-item.plugin-sync {
 .od-progress-modal progress { width: 100%; height: 6px; border-radius: var(--radius-s); overflow: hidden; border: none; background: var(--background-modifier-border); margin-top: 8px; }
 .od-progress-modal progress::-webkit-progress-bar { background: var(--background-modifier-border); }
 .od-progress-modal progress::-webkit-progress-value { background: var(--interactive-accent); transition: width 0.2s ease; }
-.od-transfer-icon { display: inline-flex; align-items: center; vertical-align: middle; color: var(--text-muted); }
+.od-transfer-icon { display: inline-flex; align-items: center; vertical-align: middle; color: var(--text-muted); margin-right: 6px; }
 .od-transfer-icon svg { width: 14px; height: 14px; }
 
 .od-editable-name-container {
@@ -188,6 +188,13 @@ body.od-hide-native-sync .status-bar-item.plugin-sync {
 }
 
 /* Classes previously applied as inline styles from TypeScript. */
+.od-peer-offline { color: var(--text-muted); }
+.od-join-field { width: 100%; margin-bottom: 10px; }
+.od-conflict-ribbon { position: relative; }
+.od-conflict-ribbon.od-is-hidden { display: none; }
+.od-transfer-icon.is-error { color: var(--text-error); }
+.od-transfer-icon.is-upload { color: var(--text-success); }
+.od-transfer-icon.is-download { color: var(--interactive-accent); }
 .od-spaced-top { margin-top: 20px; }
 .od-token { font-size: 1.2em; word-break: break-all; }
 

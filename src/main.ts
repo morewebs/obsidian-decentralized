@@ -1251,7 +1251,7 @@ export default class ObsidianDecentralizedPlugin extends Plugin {
         }
     }
 
-    public log(...args: any[]) { if (this.settings.verboseLogging) { console.log("Obsidian Decentralized:", ...args); } }
+    public log(...args: any[]) { if (this.settings.verboseLogging) { console.log("Decentralized:", ...args); } }
 
     private async runLocked(path: string, callback: () => Promise<void>) {
         const existingLock = this.fileLocks.get(path) || Promise.resolve();
@@ -3064,7 +3064,7 @@ export default class ObsidianDecentralizedPlugin extends Plugin {
         // encrypted), so name the cause instead of silently dropping every message.
         if (raw && raw.type === 'encrypted') {
             this.showNotice(
-                'Update Obsidian Decentralized on the other device to the same version.',
+                'Update Decentralized on the other device to the same version.',
                 'error', 10000
             );
             conn.close();
@@ -3552,7 +3552,7 @@ export default class ObsidianDecentralizedPlugin extends Plugin {
         if (firstTime) {
             const which = theirVersion > PROTOCOL_VERSION ? 'this device' : name;
             this.showNotice(
-                `${name} runs a different version of Obsidian Decentralized. Update the plugin on ${which} so both match, then they will reconnect.`,
+                `${name} runs a different version of Decentralized. Update the plugin on ${which} so both match, then they will reconnect.`,
                 'error', 12000
             );
         }

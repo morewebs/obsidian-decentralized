@@ -215,9 +215,9 @@ export class DirectIpServer {
             // Older versions sent the token in the URL, in plaintext, and then spoke plaintext.
             if (!this.notifiedOutdatedClient) {
                 this.notifiedOutdatedClient = true;
-                this.plugin.showNotice('A device running an older version of Obsidian Decentralized tried to join. Update it to the same version as this computer.', 'warning', 12000);
+                this.plugin.showNotice('A device running an older version of Decentralized tried to join. Update it to the same version as this computer.', 'warning', 12000);
             }
-            socket.close(CLOSE_REJECTED, 'Update Obsidian Decentralized on this device');
+            socket.close(CLOSE_REJECTED, 'Update Decentralized on this device');
             return;
         }
         const deviceId = (url.searchParams.get('deviceId') || '').slice(0, 128);
@@ -704,7 +704,7 @@ export class DirectIpClient {
             if (this.isStopped || this.isFatalError) return;
 
             if (event.code === CLOSE_REJECTED) {
-                this.fail('The host rejected this device. Check the token on the hosting computer (Connect devices → Offline Mode), and make sure both devices run the same version of Obsidian Decentralized.');
+                this.fail('The host rejected this device. Check the token on the hosting computer (Connect devices → Offline Mode), and make sure both devices run the same version of Decentralized.');
                 return;
             }
 
